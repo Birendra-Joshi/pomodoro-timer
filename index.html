@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlowState — Pomodoro Timer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mode-focus">
+  <div class="bg-grid"></div>
+  <div class="ambient-orb"></div>
+
+  <header class="relative z-10 flex items-center justify-between px-6 py-5 max-w-5xl mx-auto">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded-lg accent-bg flex items-center justify-center">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="7" cy="7" r="3" fill="#0a0a0f"/>
+          <path d="M7 1v2M7 11v2M1 7h2M11 7h2" stroke="#0a0a0f" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="font-display font-bold text-lg tracking-tight">FlowState</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div id="streakPill" class="streak-pill hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold">
+        <span>🔥</span>
+        <span id="streakCount">0</span>
+        <span class="opacity-75">day streak</span>
+      </div>
+
+      <button id="settingsBtn" class="btn-ghost px-3 py-2 rounded-xl text-sm flex items-center gap-2">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="7" cy="7" r="2"/>
+          <path d="M7 1v1.5M7 11.5V13M1 7h1.5M11.5 7H13M2.5 2.5l1 1M10.5 10.5l1 1M2.5 11.5l1-1M10.5 3.5l1-1"/>
+        </svg>
+        Settings
+      </button>
+    </div>
+  </header>
+
+  <div id="settingspanel" class="settings-panel relative z-10 max-w-lg mx-auto px-6">
+<div class ="stat-card rounded-2xl p-5 mb-4 flex flex-wrap gap-6 items-end">
+    <div>
+        <label class="text-xs font medium uppercase tracking-widest" style="color:var(--text-muted)">focus (min)</label>
+        <div class="mt-1.5">
+            <input type ="number" id="focusInput" value="25" min="1" max="90"/>
+        </div>
+    </div>
+<div>
+      <label class="text-xs font-medium uppercase tracking-widest" style="color:var(--text-muted)">Break (min)</label>
+        <div class="mt-1.5">
+          <input type="number" id="breakInput" value="5" min="1" max="30"/>
+        </div>
+</div>
+<button id="applySettings" class="btn-primary px-5 py-2 rounded-xl text-sm">Apply</button>
+    </div>
+</div>
+
+<main class ="relative z-10 flex flex-col items-center jutify-center px-4 pb-10 pt-2">
+    <div class="timer-card rounded-3xl p-8 sm:p-12 w-full max-w-lg text-center flash">
+     <div class="flex items-center justify-center gap-3 mb-8">
+         <div class="pulse-dot accent-bg"></div>
+         <div class="mode-badge px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest font display">
+             <span id="modeLabel">Focus Time</span>
+             </div>
+         </div>
+      
+          <div class="relative flex items-center justify-center mx-auto mb-8" style="inline-size:260px;block-size:260px">
+            <svg width="260" height="260" viewBox="0 0 260 260" style="position:absolute;inset-block-start:0;inset-inline-start:0">
+                <circle class="timer-ring-track" cx="130" cy="130" r="118" fill="none" stroke="var(--border)" stroke-width="3"/>
+                 <circle id="timerRing" class="timer-ring-progress" cx="130" cy="130" r="118" fill="none" stroke="var(--focus-accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="741.4" stroke-dashoffset="0"/>
+                 </svg>
+                  <div id="timerDisplay" class="timer-display font-mono font-light leading-none" style="font-size:5.5rem;letter-spacing:-2px;color:var(--text-primary)">
+                    25:00
+                  </div>
+                  <div class="text-xs uppercase tracking-widest mt-1" style="color:var(--text-muted)">remaining</div>
+                </div>
+              </div>
+
+</main>
+
+
+</body>
+</html>
